@@ -1,5 +1,7 @@
 # erp-sync-reconciler
 
+Deterministic reconciliation of order records against ERP snapshots in TypeScript
+
 Pure, zero-I/O deterministic TypeScript engine and multi-target service for two-way ledger and ERP snapshot reconciliation—diffing local commerce/order records against ERP/accounting records (e.g., NetSuite, QuickBooks), classifying drift with exact decimal arithmetic, and emitting deterministic compensating outbox actions.
 
 ## Architecture & Zero-I/O Boundary
