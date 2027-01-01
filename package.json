@@ -30,7 +30,9 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
+    "lint": "biome lint",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
     "start": "node dist/server.js",
     "dev": "tsx watch src/server.ts"
@@ -47,8 +49,10 @@
     "fastify-type-provider-zod": "^4.0.2"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
     "@types/aws-lambda": "^8.10.147",
     "@types/node": "^24.0.0",
+    "@vitest/coverage-v8": "^3.2.7",
     "tsx": "^4.19.3",
     "typescript": "^5.7.3",
     "vitest": "^3.0.6"
