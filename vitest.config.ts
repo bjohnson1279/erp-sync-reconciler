@@ -9,6 +9,8 @@ export default defineConfig({
       provider: 'v8',
       include: ['src/**/*.ts'],
       reporter: ['text'],
+      // Just below current coverage. Raise these as tests are added.
+      thresholds: { statements: 83, branches: 71, functions: 90, lines: 83 },
     },
   },
 });
