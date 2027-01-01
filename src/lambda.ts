@@ -14,8 +14,10 @@ async function getLambdaProxy(): Promise<LambdaProxy> {
         logger: false,
         enableDocs: false,
       });
+      // Must come before ready(): it adds to the app, which Fastify refuses once started.
+      const proxy = awsLambdaFastify(app) as unknown as LambdaProxy;
       await app.ready();
-      return awsLambdaFastify(app) as unknown as LambdaProxy;
+      return proxy;
     })();
   }
   return cachedProxyPromise;
