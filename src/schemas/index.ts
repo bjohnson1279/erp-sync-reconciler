@@ -12,9 +12,20 @@ export const CurrencyCodeSchema = z
   .string()
   .regex(/^[A-Z]{3}$/, 'Must be an uppercase 3-letter ISO-4217 currency code');
 
+// Zod 4's own check requires seconds. The API has always accepted timestamps
+// without them (2026-01-02T00:00Z), so allow both forms.
+const TimestampWithSeconds = z.iso.datetime({ offset: true });
+const TimestampWithoutSeconds = z.iso.datetime({ offset: true, precision: -1 });
+
 export const IsoTimestampSchema = z
-  .string()
-  .datetime({ offset: true, message: 'Must be a valid ISO-8601 timestamp with UTC or offset' });
+  .stringFormat(
+    'date-time',
+    (value) =>
+      TimestampWithSeconds.safeParse(value).success ||
+      TimestampWithoutSeconds.safeParse(value).success,
+    { error: 'Must be a valid ISO-8601 timestamp with UTC or offset' },
+  )
+  .meta({ format: 'date-time' });
 
 export const LedgerRecordTypeSchema = z.enum([
   'ORDER',
